@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+/* BACKGROUND */
+
+body{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+overflow:hidden;
+}
+
+/* LIQUID BLOBS */
+
+.blob{
+position:absolute;
+width:400px;
+height:400px;
+background:linear-gradient(45deg,#00f7ff,#ff0080);
+border-radius:50%;
+filter:blur(120px);
+opacity:.4;
+animation:moveBlob 12s infinite alternate;
+}
+
+.blob2{
+top:60%;
+left:60%;
+animation-duration:15s;
+}
+
+@keyframes moveBlob{
+0%{transform:translate(-100px,-50px)}
+100%{transform:translate(100px,50px)}
+}
+
+/* GLASS CARD */
+
+.container{
+position:relative;
+z-index:2;
+
+width:420px;
+padding:40px;
+
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:16px;
+
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+
+box-shadow:0 20px 50px rgba(0,0,0,.5);
+
+text-align:center;
+
+animation:float 6s ease-in-out infinite;
+}
+
+/* TITLE */
+
+h1{
+margin-bottom:30px;
+font-size:24px;
+color:#ffffff;
+}
+
+/* BUTTON GRID */
+
+.menu{
+display:grid;
+gap:15px;
+}
+
+/* DASHBOARD BUTTONS */
+
+a{
+display:block;
+padding:14px;
+border-radius:10px;
+text-decoration:none;
+font-size:15px;
+transition:.3s;
+
+background:rgba(255,255,255,0.12);
+border:1px solid rgba(255,255,255,0.2);
+
+backdrop-filter:blur(10px);
+color:white;
+}
+
+/* HOVER EFFECT */
+
+a:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+/* FLOATING CARD */
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LIQUID BACKGROUND BLOBS -->
+
+<div class="blob"></div>
+<div class="blob blob2"></div>
+
+<!-- DASHBOARD CARD -->
+
+<div class="container">
+
+<h1>Student Management System</h1>
+
+<div class="menu">
+
+<a href="index.html">Register Student</a>
+
+<a href="view.php">View Students</a>
+
+<a href="records.php">Advanced Records</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
